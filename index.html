@@ -385,6 +385,7 @@ a { color: inherit; }
   font-variant-numeric: lining-nums;
   margin-top: 18px;
 }
+.shop-currency { font-family: var(--sans); font-size: 13px; letter-spacing: .08em; color: var(--muted); vertical-align: middle; }
 .shop-desc { color: var(--muted); font-size: 17px; max-width: 40ch; margin-top: 12px; }
 
 .size-picker { border: 0; margin-top: 36px; }
@@ -414,6 +415,8 @@ a { color: inherit; }
   font-size: 15px;
 }
 .shop-facts dt { color: var(--muted); padding-top: 2px; }
+.shop-facts a { color: var(--ink); text-underline-offset: 3px; }
+.shop-facts a:hover { color: var(--flame-deep); }
 .shop-help { margin-top: 20px; font-size: 15px; color: var(--muted); }
 .shop-help a { color: var(--ink); text-underline-offset: 3px; }
 .shop-help a:hover { color: var(--flame-deep); }
@@ -471,6 +474,7 @@ footer { padding: 40px 0; }
 .footer-brand img { width: 44px; height: 44px; }
 .footer-inner a { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
 .footer-inner a svg { width: 18px; height: 18px; }
+.footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; }
 .footer-inner a:hover { color: var(--flame-deep); }
 
 /* ── Motion helpers (only active once JS opts in) ─ */
@@ -607,7 +611,7 @@ footer { padding: 40px 0; }
       <div class="shop-info">
         <p class="shop-status label">First drop &middot; Preorder</p>
         <h2 class="display" id="shopTitle" data-split="rise">The Pyro <em>Tee</em></h2>
-        <p class="shop-price">$91</p>
+        <p class="shop-price">$91 <span class="shop-currency">USD</span></p>
         <p class="shop-desc">Black, made in 100% cotton, with the gold Pyro flame on the chest. The first piece from the house.</p>
 
         <fieldset class="size-picker">
@@ -639,8 +643,9 @@ footer { padding: 40px 0; }
 
         <dl class="shop-facts">
           <div><dt class="label">Ships</dt><dd>Second week of January 2027</dd></div>
-          <div><dt class="label">Shipping</dt><dd>$5 ground, added at checkout</dd></div>
+          <div><dt class="label">Shipping</dt><dd>$5 USD ground, added at checkout</dd></div>
           <div><dt class="label">Checkout</dt><dd>Secure payment through Stripe</dd></div>
+          <div><dt class="label">Returns</dt><dd>All sales are final. <a href="policies.html">Shipping &amp; returns</a></dd></div>
         </dl>
         <p class="shop-help">Not sure about your size? <a href="mailto:pyroluxury@gmail.com?subject=Pyro%20Tee%20sizing">Email us</a> before you order.</p>
       </div>
@@ -675,10 +680,13 @@ footer { padding: 40px 0; }
       <img src="PyroFashion_Icon_Badge_OnIvory.png" alt="Pyro Fashion" width="44" height="44" loading="lazy">
       <span>&copy; 2027 Pyro Fashion. All rights reserved.</span>
     </div>
-    <a href="mailto:pyroluxury@gmail.com">
+    <nav class="footer-links" aria-label="Footer">
+      <a href="policies.html">Shipping &amp; returns</a>
+      <a href="mailto:pyroluxury@gmail.com">
       <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M10 20H14C17.7712 20 19.6569 20 20.8284 18.8284C22 17.6569 22 15.7712 22 12C22 8.22876 22 6.34315 20.8284 5.17157C19.6569 4 17.7712 4 14 4H10C6.22876 4 4.34315 4 3.17157 5.17157C2 6.34315 2 8.22876 2 12C2 15.7712 2 17.6569 3.17157 18.8284C4.34315 20 6.22876 20 10 20Z"/><path d="M6 8L8.1589 9.79908C9.99553 11.3296 10.9139 12.0949 12 12.0949C13.0861 12.0949 14.0045 11.3296 15.8411 9.79908L18 8"/></g></svg>
       pyroluxury@gmail.com
-    </a>
+      </a>
+    </nav>
   </div>
 </footer>
 
