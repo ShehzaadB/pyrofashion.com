@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank you | Pyro Fashion</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0C1216">
+<link rel="icon" type="image/png" href="PyroFashion_Icon_Badge_OnIvory.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink: #0C1216; --paper: #F5F0E8; --flame: #C9A062; --flame-lit: #E2BE84;
+  --serif: 'Cormorant Garamond', 'Times New Roman', serif;
+  --sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --gutter: clamp(20px, 4vw, 56px);
+}
+body {
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column;
+  font-family: var(--sans); font-size: 16px; line-height: 1.6;
+  color: var(--paper);
+  background: var(--ink) url('hero-poster.jpg') center / cover no-repeat;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1;
+  background: linear-gradient(to top, rgba(12,18,22,.9) 0%, rgba(12,18,22,.55) 60%, rgba(12,18,22,.35) 100%);
+}
+:focus-visible { outline: 2px solid var(--flame); outline-offset: 4px; }
+header { padding: 24px var(--gutter); }
+.logo {
+  font-family: var(--serif); font-size: 20px; letter-spacing: .24em;
+  text-transform: uppercase; text-decoration: none; color: inherit;
+}
+main {
+  flex: 1; display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 var(--gutter) clamp(48px, 10vh, 112px);
+  max-width: 1440px; width: 100%; margin: 0 auto;
+}
+h1 {
+  font-family: var(--serif); font-weight: 300;
+  font-size: clamp(3.6rem, 10vw, 9rem); line-height: .95; letter-spacing: -.01em;
+}
+h1 em { font-style: italic; color: var(--flame-lit); }
+p { max-width: 44ch; margin-top: 24px; font-size: 17px; color: rgba(245,240,232,.86); }
+.btn {
+  display: inline-flex; align-items: center; gap: 14px;
+  align-self: flex-start;
+  min-height: 52px; padding: 0 26px; margin-top: 32px;
+  background: var(--flame); color: var(--ink); text-decoration: none;
+  font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+  transition: background-color .25s;
+}
+.btn:hover { background: var(--flame-lit); }
+.btn svg { width: 18px; height: 18px; }
+small { display: block; margin-top: 18px; font-size: 14px; color: rgba(245,240,232,.65); }
+small a { color: inherit; }
+</style>
+</head>
+<body>
+<header><a class="logo" href="./">Pyro Fashion</a></header>
+<main>
+  <h1>Your preorder <em>is in</em></h1>
+  <p>Thank you. Your receipt is on its way by email, and your Pyro Tee ships the second week of January 2027.</p>
+  <a class="btn" href="./">
+    <svg viewBox="0 0 24 24" aria-hidden="true" style="transform: scaleX(-1)"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 12H20M14 18L20 12L14 6"/></svg>
+    Back to the house
+  </a>
+  <small>Questions about your order? <a href="mailto:pyroluxury@gmail.com?subject=My%20preorder">pyroluxury@gmail.com</a></small>
+</main>
+</body>
+</html>
