@@ -404,6 +404,65 @@ a { color: inherit; }
 .size-option input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .size-option input:focus-visible + span { outline: 2px solid var(--flame); outline-offset: 3px; }
 
+
+.size-guide { margin-top: 18px; max-width: 460px; }
+.size-guide summary {
+  display: inline-flex; align-items: center; gap: 8px;
+  cursor: pointer; list-style: none;
+  font-size: 14px; color: var(--ink);
+  padding: 6px 0;
+}
+.size-guide summary::-webkit-details-marker { display: none; }
+.size-guide summary span {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 2px;
+}
+.size-guide summary:hover { color: var(--flame-deep); }
+.size-guide summary:focus-visible { outline: 2px solid var(--flame); outline-offset: 4px; }
+.size-guide summary svg { width: 16px; height: 16px; transition: transform .3s var(--ease); }
+.size-guide[open] summary svg { transform: rotate(45deg); }
+.size-guide-body {
+  position: relative;
+  margin-top: 14px;
+  padding: 28px 28px 24px;
+  background: rgba(221,213,200,.28);
+  border-top: 1px solid var(--flame);
+}
+.units {
+  position: absolute; top: 22px; right: 24px;
+  display: flex; border: 1px solid var(--line);
+}
+.units input { position: absolute; opacity: 0; pointer-events: none; }
+.units label {
+  min-width: 40px; padding: 5px 10px; text-align: center;
+  font-size: 12px; letter-spacing: .08em; color: var(--muted);
+  cursor: pointer; transition: background-color .2s var(--ease), color .2s var(--ease);
+}
+.units label:hover { color: var(--ink); }
+.units input:checked + label { background: var(--ink); color: var(--paper); }
+.units input:focus-visible + label { outline: 2px solid var(--flame); outline-offset: 2px; }
+.size-table { width: 100%; border-collapse: collapse; margin-top: 44px; }
+.size-table th, .size-table td { text-align: left; padding: 12px 0; }
+.size-table thead th { color: var(--muted); font-weight: 400; padding-top: 0; border-bottom: 1px solid var(--line); }
+.size-table tbody tr + tr th, .size-table tbody tr + tr td { border-top: 1px solid var(--line); }
+.size-table tbody th { font-weight: 400; font-size: 15px; width: 30%; }
+.size-table td {
+  font-family: var(--serif); font-size: 1.9rem; line-height: 1.1;
+  font-variant-numeric: lining-nums;
+}
+.size-table .u-cm { display: none; }
+.size-guide:has(#unitCm:checked) .u-in { display: none; }
+.size-guide:has(#unitCm:checked) .u-cm { display: inline; }
+.size-how { margin-top: 22px; display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
+.size-how div { display: grid; grid-template-columns: 84px 1fr; gap: 12px; }
+.size-how dt { color: var(--ink); }
+.size-note { margin-top: 16px; font-size: 13px; color: var(--muted); max-width: 46ch; }
+@media (max-width: 480px) {
+  .size-guide-body { padding: 22px 18px 20px; }
+  .units { top: 16px; right: 16px; }
+  .size-table td { font-size: 1.6rem; }
+}
+
 .shop-buy { margin-top: 20px; width: 100%; max-width: 360px; justify-content: space-between; }
 .shop-hint { min-height: 1.6em; margin-top: 10px; font-size: 14px; color: #8A2E1F; }
 .shop-fallback { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
@@ -611,7 +670,7 @@ footer { padding: 40px 0; }
       <div class="shop-info">
         <p class="shop-status label">First drop &middot; Preorder</p>
         <h2 class="display" id="shopTitle" data-split="rise">The Pyro <em>Tee</em></h2>
-        <p class="shop-price">$91 <span class="shop-currency">USD</span></p>
+        <p class="shop-price">$75 <span class="shop-currency">USD</span></p>
         <p class="shop-desc">Black, made in 100% cotton, with the gold Pyro flame on the chest. The first piece from the house.</p>
 
         <fieldset class="size-picker">
@@ -628,6 +687,47 @@ footer { padding: 40px 0; }
           </div>
         </fieldset>
 
+        <details class="size-guide">
+          <summary>
+            <span>Size guide</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M18 12H6m6-6v12"/></svg>
+          </summary>
+          <div class="size-guide-body">
+            <div class="units" role="radiogroup" aria-label="Units">
+              <input type="radio" name="units" id="unitIn" value="in" checked>
+              <label for="unitIn">in</label>
+              <input type="radio" name="units" id="unitCm" value="cm">
+              <label for="unitCm">cm</label>
+            </div>
+            <table class="size-table">
+              <caption class="sr-only">Pyro Tee garment measurements, laid flat</caption>
+              <thead>
+                <tr><th scope="col" class="label">Size</th><th scope="col" class="label">Chest</th><th scope="col" class="label">Length</th><th scope="col" class="label">Shoulder</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Small</th>
+                  <td><span class="u-in">20<span class="sr-only"> inches</span></span><span class="u-cm">51<span class="sr-only"> cm</span></span></td>
+                  <td><span class="u-in">27&frac14;<span class="sr-only"> inches</span></span><span class="u-cm">69<span class="sr-only"> cm</span></span></td>
+                  <td><span class="u-in">18<span class="sr-only"> inches</span></span><span class="u-cm">46<span class="sr-only"> cm</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Medium</th>
+                  <td><span class="u-in">20&frac34;<span class="sr-only"> inches</span></span><span class="u-cm">53<span class="sr-only"> cm</span></span></td>
+                  <td><span class="u-in">28<span class="sr-only"> inches</span></span><span class="u-cm">71<span class="sr-only"> cm</span></span></td>
+                  <td><span class="u-in">19<span class="sr-only"> inches</span></span><span class="u-cm">48<span class="sr-only"> cm</span></span></td>
+                </tr>
+              </tbody>
+            </table>
+            <dl class="size-how">
+              <div><dt>Chest</dt><dd>Straight across, armpit to armpit.</dd></div>
+              <div><dt>Length</dt><dd>From the top of the shoulder, by the collar, down to the hem.</dd></div>
+              <div><dt>Shoulder</dt><dd>Seam to seam, across the back.</dd></div>
+            </dl>
+            <p class="size-note">Measurements are taken by hand with the tee laid flat, so allow 1&ndash;3&nbsp;cm (about &frac12;&ndash;1&nbsp;in) either way. The easiest check: lay a tee you love flat and compare.</p>
+          </div>
+        </details>
+
         <a class="btn btn--ink shop-buy" id="buyBtn" href="#shop" aria-disabled="true" aria-describedby="sizeHint">
           <span id="buyLabel">Choose a size</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 12H20M14 18L20 12L14 6"/></svg>
@@ -636,14 +736,14 @@ footer { padding: 40px 0; }
 
         <noscript>
           <div class="shop-fallback">
-            <a class="btn btn--ink" href="https://buy.stripe.com/4gM6oGcj818U6uC01k9k402">Preorder Small &middot; $91</a>
-            <a class="btn btn--ink" href="https://buy.stripe.com/cNi00i96W5padX401k9k403">Preorder Medium &middot; $91</a>
+            <a class="btn btn--ink" href="https://buy.stripe.com/4gM6oGcj818U6uC01k9k402">Preorder Small &middot; $75</a>
+            <a class="btn btn--ink" href="https://buy.stripe.com/cNi00i96W5padX401k9k403">Preorder Medium &middot; $75</a>
           </div>
         </noscript>
 
         <dl class="shop-facts">
           <div><dt class="label">Ships</dt><dd>Second week of January 2027</dd></div>
-          <div><dt class="label">Shipping</dt><dd>$5 USD ground, added at checkout</dd></div>
+          <div><dt class="label">Shipping</dt><dd>Free, with nothing added at checkout</dd></div>
           <div><dt class="label">Checkout</dt><dd>Secure payment through Stripe</dd></div>
           <div><dt class="label">Returns</dt><dd>All sales are final. <a href="policies.html">Shipping &amp; returns</a></dd></div>
         </dl>
@@ -754,7 +854,7 @@ document.addEventListener('DOMContentLoaded', function () {
     input.addEventListener('change', function () {
       buyBtn.href = input.dataset.checkout;
       buyBtn.removeAttribute('aria-disabled');
-      buyLabel.textContent = 'Preorder ' + input.value + ' \u00b7 $91';
+      buyLabel.textContent = 'Preorder ' + input.value + ' \u00b7 $75';
       sizeHint.textContent = '';
     });
   });
@@ -765,6 +865,11 @@ document.addEventListener('DOMContentLoaded', function () {
       sizeHint.textContent = 'Choose a size to continue.';
       sizeInputs[0].focus();
     }
+  });
+
+  /* Opening the size guide changes page height: re-measure scroll triggers */
+  document.querySelector('.size-guide').addEventListener('toggle', function () {
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();
   });
 
   /* ── Anchor links ─────────────────────────────── */
